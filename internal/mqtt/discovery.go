@@ -142,6 +142,7 @@ func discoveryEntries(opt Options) ([]discoveryEntry, error) {
 		{controllerDiscoveryTopic(opt), controllerDiscoveryJSON},
 		{discoveryTopic(opt), discoveryJSON},
 		{speedDiscoveryTopic(opt), speedDiscoveryJSON},
+		{strings.Trim(opt.DiscoveryPrefix, "/") + "/switch/" + dndEntityID(opt) + "/config", dndDiscoveryJSON},
 	}
 	results := make([]discoveryEntry, 0, len(entries)+3)
 	for _, entry := range entries {
@@ -292,6 +293,24 @@ func speedDiscoveryJSON(opt Options) ([]byte, error) {
 		"unit_of_measurement": "%", "payload_reset": "unknown",
 		"command_topic": opt.Prefix + "/effect/speed/set", "state_topic": opt.Prefix + "/effect/speed/state",
 		"availability_topic": bridgeStateTopic(opt), "availability_template": "{{ value_json.state }}", "payload_available": "online", "payload_not_available": "offline",
+		"device": deviceMetadata(opt),
+		"origin": map[string]any{"name": "tuya-beacon-mesh-p2-controller", "sw": softwareVersion},
+	})
+}
+
+func dndEntityID(opt Options) string {
+	return "tuya_p2_" + state.CleanDeviceID(opt.DeviceID) + "_dnd"
+}
+
+func dndDiscoveryJSON(opt Options) ([]byte, error) {
+	id := dndEntityID(opt)
+	return json.Marshal(map[string]any{
+		"name": "Do Not Disturb", "unique_id": id, "object_id": id,
+		"entity_category": "config",
+		"command_topic":   opt.Prefix + "/dnd/set", "state_topic": opt.Prefix + "/dnd/state",
+		"payload_on": "ON", "payload_off": "OFF",
+		"availability_topic": bridgeStateTopic(opt), "availability_template": "{{ value_json.state }}",
+		"payload_available": "online", "payload_not_available": "offline",
 		"device": deviceMetadata(opt),
 		"origin": map[string]any{"name": "tuya-beacon-mesh-p2-controller", "sw": softwareVersion},
 	})

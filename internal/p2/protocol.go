@@ -150,6 +150,18 @@ func CommandForArgs(action string, args []string, kelvinMin, kelvinMax int, inve
 			return nil, err
 		}
 		return []DPCommand{BoolDP(action == "on")}, nil
+	case "dnd":
+		if len(args) != 1 {
+			return nil, errors.New("usage: dnd on|off")
+		}
+		switch strings.ToLower(args[0]) {
+		case "on":
+			return []DPCommand{MustDP("dnd on", 34, 1, []byte{1})}, nil
+		case "off":
+			return []DPCommand{MustDP("dnd off", 34, 1, []byte{0})}, nil
+		default:
+			return nil, errors.New("usage: dnd on|off")
+		}
 	case "brightness", "bright":
 		if err := validateExactArgs(action, args, 1); err != nil {
 			return nil, err

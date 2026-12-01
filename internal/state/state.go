@@ -33,6 +33,7 @@ type Snapshot struct {
 }
 
 type LightState struct {
+	DoNotDisturb   *bool        `json:"do_not_disturb,omitempty"`
 	Power          *bool        `json:"power,omitempty"`
 	Mode           *byte        `json:"mode,omitempty"`
 	BrightnessRaw  *uint32      `json:"brightness_raw,omitempty"`
@@ -81,6 +82,9 @@ func applyDPs(prev *LightState, dps []p2.ParsedDP, source string) *LightState {
 		case dp.ID == 1 && dp.Type == 1 && len(dp.Value) == 1:
 			b := dp.Value[0] != 0
 			v.Power = &b
+		case dp.ID == 34 && dp.Type == 1 && len(dp.Value) == 1 && dp.Value[0] <= 1:
+			enabled := dp.Value[0] == 1
+			v.DoNotDisturb = &enabled
 		case dp.ID == 2 && dp.Type == 4 && len(dp.Value) == 1:
 			b := dp.Value[0]
 			v.Mode = &b

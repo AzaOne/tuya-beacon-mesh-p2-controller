@@ -8,6 +8,7 @@ Usage: tuya-beacon-mesh-p2-controller [options] <command> [args]
 
 Lighting:
   tuya-beacon-mesh-p2-controller on | off
+  tuya-beacon-mesh-p2-controller dnd on|off                     Do Not Disturb
   tuya-beacon-mesh-p2-controller brightness 50 | brightness-raw 500
   tuya-beacon-mesh-p2-controller temp 4000 | temp-raw 500
   tuya-beacon-mesh-p2-controller white 4000 80

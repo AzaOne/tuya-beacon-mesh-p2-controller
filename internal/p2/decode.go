@@ -120,6 +120,9 @@ func DescribeDP(id, typ byte, value []byte) string {
 			return "OFF"
 		}
 	}
+	if id == 34 && typ == 1 && len(value) == 1 && value[0] <= 1 {
+		return []string{"dnd off", "dnd on"}[value[0]]
+	}
 	if id == 2 && typ == 4 && len(value) == 1 {
 		if value[0] < 3 {
 			return []string{"mode white", "mode colour", "mode scene"}[value[0]]

@@ -72,6 +72,8 @@ tuya-beacon-mesh-p2-controller scene 8 --speed 50 --brightness 80
 tuya-beacon-mesh-p2-controller state show
 ```
 
+Use `dnd on` or `dnd off` to set Do Not Disturb (DP34), either as a CLI command or as the payload on the device MQTT `/set` topic. The last observed or sent setting appears as `light.do_not_disturb` in the state snapshot.
+
 Use `scene list --verbose` to include speed, brightness, capture status, and raw DP73 data.
 
 Use `monitor` to observe phone commands and advance the local sequence, or `seq sync-log capture.cfa` to synchronize from a recording. Run `tuya-beacon-mesh-p2-controller -h` for all commands, including raw datapoints and sequence management. [Protocol and frame format](SPEC.md)
@@ -87,6 +89,8 @@ With `mqtt.ha_discovery_enabled` enabled, Home Assistant discovers the lamp and 
 | `/set` | `white 4000 80` |
 | `/ha/set` | `{"state":"ON","color":{"r":100,"g":232,"b":111}}` |
 | `/effect/speed/set` | `50` (1–100%) |
+| `/dnd/set` | `ON` or `OFF` (Do Not Disturb switch under **Configuration** on the Home Assistant device page) |
+| `/dnd/state` | Last known Do Not Disturb setting, retained as `ON` or `OFF` |
 | `/ha/state` | Last known lamp state |
 
 Bridge availability is published at `<mqtt.topic_prefix>/bridge/state`. The lamp protocol is one-way. Published lamp state reflects commands sent or observed locally.

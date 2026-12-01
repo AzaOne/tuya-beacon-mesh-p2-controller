@@ -67,8 +67,8 @@ func TestMQTTBridgeDiagnosticsAndDeviceLink(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(entries) != 6 {
-		t.Fatalf("expected bridge state, light, speed, 3 diagnostics, got %d", len(entries))
+	if len(entries) != 7 {
+		t.Fatalf("expected bridge state, light, speed, DND switch, 3 diagnostics, got %d", len(entries))
 	}
 	topics := make(map[string]bool)
 	for _, entry := range entries {

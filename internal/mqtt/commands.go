@@ -16,7 +16,7 @@ func allowedCommand(payload string) ([]string, error) {
 	if len(args) == 0 {
 		return nil, errors.New("empty command")
 	}
-	allowed := map[string]bool{"on": true, "off": true, "brightness": true, "brightness-raw": true, "temp": true, "temp-raw": true, "white": true, "rgb": true, "hsv": true, "mode": true, "scene": true}
+	allowed := map[string]bool{"on": true, "off": true, "dnd": true, "brightness": true, "brightness-raw": true, "temp": true, "temp-raw": true, "white": true, "rgb": true, "hsv": true, "mode": true, "scene": true}
 	if !allowed[strings.ToLower(args[0])] {
 		return nil, errors.New("MQTT supports standard lighting commands only")
 	}
@@ -37,6 +37,12 @@ func commandForTopic(prefix, topic, payload string) ([]string, error) {
 	}
 	s := strings.TrimSpace(payload)
 	switch topic {
+	case prefix + "/dnd/set":
+		switch strings.ToLower(s) {
+		case "on", "off":
+			return []string{"dnd", strings.ToLower(s)}, nil
+		}
+		return nil, errors.New("dnd must be ON/OFF")
 	case prefix + "/power/set":
 		switch strings.ToUpper(s) {
 		case "ON", "TRUE", "1":

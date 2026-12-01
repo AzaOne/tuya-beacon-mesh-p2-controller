@@ -55,6 +55,13 @@ func stateTopics(opt Options, st state.Snapshot) map[string]string {
 		return out
 	}
 	v := st.Light
+	if v.DoNotDisturb != nil {
+		value := "OFF"
+		if *v.DoNotDisturb {
+			value = "ON"
+		}
+		out[p+"/dnd/state"] = value
+	}
 	if v.Power != nil {
 		if *v.Power {
 			out[p+"/power/state"] = "ON"

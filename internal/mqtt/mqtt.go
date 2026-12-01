@@ -73,7 +73,7 @@ func serveSession(ctx context.Context, conn net.Conn, addr string, opt Options, 
 	if err != nil {
 		return err
 	}
-	commandTopics := []string{opt.Prefix + "/set", opt.Prefix + "/power/set", opt.Prefix + "/brightness/set", opt.Prefix + "/color/set", opt.Prefix + "/temperature/set", opt.Prefix + "/effect/set", opt.Prefix + "/effect/speed/set", opt.Prefix + "/ha/set"}
+	commandTopics := []string{opt.Prefix + "/set", opt.Prefix + "/power/set", opt.Prefix + "/dnd/set", opt.Prefix + "/brightness/set", opt.Prefix + "/color/set", opt.Prefix + "/temperature/set", opt.Prefix + "/effect/set", opt.Prefix + "/effect/speed/set", opt.Prefix + "/ha/set"}
 	if err := subscribe(conn, append(append([]string{}, commandTopics...), "homeassistant/status")); err != nil {
 		return err
 	}

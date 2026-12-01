@@ -24,6 +24,18 @@ func TestP2KnownFixture(t *testing.T) {
 	}
 }
 
+func TestDoNotDisturb(t *testing.T) {
+	for arg, value := range map[string]byte{"off": 0, "on": 1} {
+		cmds, err := CommandForArgs("dnd", []string{arg}, 2700, 6500, false)
+		if err != nil || len(cmds) != 1 {
+			t.Fatalf("dnd %s: commands=%v err=%v", arg, cmds, err)
+		}
+		if cmds[0].Plain != [16]byte{0x22, 0x11, value} || DescribeDP(34, 1, []byte{value}) != "dnd "+arg {
+			t.Errorf("dnd %s: unexpected encoding or description", arg)
+		}
+	}
+}
+
 func TestCapturedPlainDPLayouts(t *testing.T) {
 	examples := []struct {
 		name string
